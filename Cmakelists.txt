@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.15)
+project(EdmondsKarp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_executable(maxflow main.cpp)
+
+# Оптимизация для Release
+target_compile_options(maxflow PRIVATE
+    $<$<CONFIG:Release>:/O2>
+    $<$<CONFIG:Debug>:/Od /Zi>
+)
